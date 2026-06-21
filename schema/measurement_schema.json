@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProteinQuantumSensingMeasurement",
+  "description": "One normalized measurement record. Every record declares observable_class so downstream tooling refuses category-confused comparisons (for example: EYFP T2 versus MagLOV MFE).",
+  "type": "object",
+  "required": [
+    "platform_id",
+    "observable_class",
+    "name",
+    "temperature_K",
+    "sample",
+    "source_doi",
+    "confidence"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "platform_id": {
+      "type": "string"
+    },
+    "observable_class": {
+      "type": "string",
+      "enum": [
+        "coherence_time",
+        "relaxation_time",
+        "odmr_contrast",
+        "magnetic_field_effect",
+        "field_sensitivity",
+        "in_cell_coherent_control",
+        "spin_contrast",
+        "linewidth",
+        "rate_constant"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": [
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "temperature_K": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "field_mT": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pulses": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sample": {
+      "type": "string"
+    },
+    "readout_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_doi": {
+      "type": "string"
+    },
+    "source_locator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Human-readable pointer to paper figure/section/SI/source-data location."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "verify_against_paper"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

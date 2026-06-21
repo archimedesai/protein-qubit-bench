@@ -1,0 +1,273 @@
+{
+  "_meta": {
+    "purpose": "Normalized cross-platform baseline values for genetically encoded protein quantum sensing, extracted from the three flagship papers. This is the apples-to-apples reference the field currently lacks.",
+    "verification_status": "Core bibliographic metadata and several flagship values verified against primary Nature / Nature Biotechnology text on 2026-06-21. Records still marked verify_against_paper require SI/source-data confirmation before being used as ground truth.",
+    "comparability_warning": "These platforms are NOT the same physical observable. EYFP is a triplet-state SPIN QUBIT measured by coherence times (T1/T2) and ODMR contrast. MagLOV and iLOV/cryptochrome are RADICAL-PAIR systems measured primarily by magnetic-field effect (MFE) and room-temperature ODMR contrast. Comparing an EYFP T2 to a MagLOV MFE is category-confused. The schema forces you to declare `observable_class` so the tooling can refuse invalid comparisons.",
+    "last_updated": "2026-06-21",
+    "curation_status": "starter benchmark, not authoritative database",
+    "safety_scope": "Open-data benchmarking and contained sensing analysis only. Excludes pathogen engineering, delivery optimization, environmental release, covert sensing, and RF biological actuation workflows."
+  },
+  "platforms": [
+    {
+      "id": "eyfp_triplet_qubit",
+      "common_name": "EYFP triplet-state spin qubit",
+      "protein": "Enhanced Yellow Fluorescent Protein (avGFP-derived; S2insL/S65G/V68L/S72A/T203Y/H231L)",
+      "mechanism": "triplet_state_spin_qubit",
+      "lab": "UChicago / Argonne / CZ Biohub Chicago (Awschalom, Maurer)",
+      "paper": "Feder et al., 'A fluorescent-protein spin qubit', Nature, 20 Aug 2025",
+      "doi": "10.1038/s41586-025-09417-w",
+      "open_assets": [
+        "Zenodo data and analysis code: https://doi.org/10.5281/zenodo.15708665"
+      ],
+      "readout": {
+        "method": "OADF (optically activated delayed fluorescence)",
+        "init_wavelength_nm": 488,
+        "trigger_wavelength_nm": 912,
+        "notes": "488 nm initializes the metastable triplet via spin-selective ISC; 912 nm NIR pulse drives reverse ISC for time-gated delayed-fluorescence readout."
+      },
+      "measurements": [
+        {
+          "observable_class": "coherence_time",
+          "name": "T2_Hahn",
+          "value": 1.5,
+          "uncertainty": 0.2,
+          "unit": "us",
+          "temperature_K": 80,
+          "field_mT": 0,
+          "sample": "purified",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "coherence_time",
+          "name": "T2_Hahn",
+          "value": 140,
+          "uncertainty": 30,
+          "unit": "ns",
+          "temperature_K": 80,
+          "field_mT": 7,
+          "sample": "purified",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "coherence_time",
+          "name": "T2_CPMG",
+          "value": 16,
+          "uncertainty": 2,
+          "unit": "us",
+          "temperature_K": 80,
+          "field_mT": 2.7,
+          "sample": "purified",
+          "pulses": 240,
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "source_locator": "Nature main text: T2_CPMG = 16 ± 2 μs at 2.7 mT with 240 π-pulses.",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "relaxation_time",
+          "name": "T1",
+          "value": 141,
+          "uncertainty": 5,
+          "unit": "us",
+          "temperature_K": 80,
+          "field_mT": null,
+          "sample": "purified",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "source_locator": "Nature main text / abstract: T1 = 141 ± 5 μs at liquid-nitrogen temperature.",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "odmr_contrast",
+          "name": "OADF_contrast_Tx_Tz",
+          "value": 20,
+          "unit": "percent",
+          "temperature_K": 80,
+          "sample": "purified",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "odmr_contrast",
+          "name": "OADF_contrast_Ty_Tz",
+          "value": 10,
+          "unit": "percent",
+          "temperature_K": 80,
+          "sample": "purified",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "in_cell_coherent_control",
+          "name": "Rabi+ODMR",
+          "value": true,
+          "temperature_K": 175,
+          "sample": "HEK293T",
+          "confidence": "high",
+          "notes": "Strongest in-cell COHERENT result, but only at 175 K.",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "odmr_contrast",
+          "name": "room_temp_bacterial_ODMR",
+          "value": 8,
+          "unit": "percent",
+          "temperature_K": 298,
+          "sample": "E. coli",
+          "confidence": "high",
+          "notes": "Abstract-level claim per earlier research pass; memo emphasizes RT bacteria shows ODMR spectra, NOT coherent oscillations.",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "source_locator": "Nature abstract: room-temperature ODMR in bacterial cells, contrast up to 8%.",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        },
+        {
+          "observable_class": "field_sensitivity",
+          "name": "DC_field_sensitivity",
+          "value": 2.7,
+          "unit": "mT/sqrtHz",
+          "temperature_K": 293,
+          "sample": "ensemble_solution",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09417-w",
+          "source_locator": "Nature Methods/DC sensitivity section: 2.7 mT Hz^-1/2 at 293 K.",
+          "readout_method": "OADF (optically activated delayed fluorescence)",
+          "platform_id": "eyfp_triplet_qubit"
+        }
+      ],
+      "temperature_bottleneck": {
+        "limiting_phenomenon": "thermal spin-lattice relaxation (T1)",
+        "fit_form": "1/T1 = A*T + B*T^7",
+        "interpretation": "direct + Raman spin-lattice relaxation processes (integer-spin system)",
+        "caveat": "Paper explicitly states exact microscopic mechanism is NOT yet pinned down. Do not overclaim 'just deuterate' / 'just rigidify' / 'just change compartment' as settled fixes."
+      },
+      "source_urls": {
+        "paper": "https://www.nature.com/articles/s41586-025-09417-w",
+        "data_code": "https://doi.org/10.5281/zenodo.15708665",
+        "arxiv": "https://arxiv.org/abs/2411.16835"
+      }
+    },
+    {
+      "id": "maglov_radical_pair",
+      "common_name": "MagLOV (engineered LOV-domain radical pair)",
+      "protein": "AsLOV2-derived, directed-evolution variant 'MagLOV 2'",
+      "mechanism": "radical_pair (triplet-born)",
+      "lab": "Oxford (Steel et al.) + Calico Life Sciences",
+      "paper": "'Quantum spin resonance in engineered proteins for multimodal sensing', Nature, 21 Jan 2026",
+      "doi": "10.1038/s41586-025-09971-3",
+      "open_assets": [
+        "Oxford Research Archive data/code: https://doi.org/10.25446/oxford.30344995",
+        "ENA plasmid sequencing data: PRJEB83586"
+      ],
+      "readout": {
+        "method": "room-temperature ODMR / magnetofluorescence",
+        "notes": "Radical-pair MFE read optically; single-cell detection demonstrated."
+      },
+      "measurements": [
+        {
+          "observable_class": "magnetic_field_effect",
+          "name": "MFE",
+          "value": -50,
+          "unit": "percent",
+          "temperature_K": 298,
+          "sample": "single bacterial cell",
+          "confidence": "high",
+          "notes": "Reported as a fluorescence drop with applied field; store signed value. Use abs(value) for magnitude comparisons.",
+          "source_doi": "10.1038/s41586-025-09971-3",
+          "source_locator": "Nature Fig. 1c/main text: MagLOV 2 single-cell MFE about 50%.",
+          "readout_method": "room-temperature ODMR / magnetofluorescence",
+          "platform_id": "maglov_radical_pair"
+        },
+        {
+          "observable_class": "odmr_contrast",
+          "name": "ODMR_contrast",
+          "value": 10,
+          "unit": "percent",
+          "temperature_K": 298,
+          "sample": "single bacterial cell",
+          "confidence": "high",
+          "source_doi": "10.1038/s41586-025-09971-3",
+          "source_locator": "Nature Fig. 1d/main text: single-cell ODMR contrast about 10%.",
+          "readout_method": "room-temperature ODMR / magnetofluorescence",
+          "platform_id": "maglov_radical_pair"
+        }
+      ],
+      "temperature_bottleneck": null,
+      "notes": "Closest to a working ROOM-TEMPERATURE biological sensor. Not a long-T2 coherent qubit in the EYFP sense.",
+      "source_urls": {
+        "paper": "https://www.nature.com/articles/s41586-025-09971-3",
+        "data_code": "https://doi.org/10.25446/oxford.30344995",
+        "ena": "https://www.ebi.ac.uk/ena/browser/view/PRJEB83586"
+      }
+    },
+    {
+      "id": "flavoprotein_cry_ilov",
+      "common_name": "Cryptochrome / iLOV flavoprotein radical pair",
+      "protein": "Cryptochrome and iLOV",
+      "mechanism": "radical_pair",
+      "lab": "TUM (Bucher) / Freiburg / Marburg",
+      "paper": "'Optically detected and radio wave-controlled spin chemistry in flavoproteins', Nature Biotechnology, 29 May 2026",
+      "doi": "10.1038/s41587-026-03158-5",
+      "open_assets": [
+        "Zenodo source data: https://doi.org/10.5281/zenodo.19829558",
+        "QuPyt lab-control/analysis code: https://github.com/KarDB/QuPyt"
+      ],
+      "readout": {
+        "method": "room-temperature ODMR + radio-wave control",
+        "notes": "RF pulses + magnetic-field gradients modulate PL spatially; ambient conditions."
+      },
+      "measurements": [
+        {
+          "observable_class": "magnetic_field_effect",
+          "name": "MFE_iLOV",
+          "value": 30,
+          "unit": "percent",
+          "temperature_K": 288,
+          "sample": "ambient",
+          "confidence": "high",
+          "notes": "MFE magnitude; paper also reports Cra Cry MFE about 1.5%.",
+          "source_doi": "10.1038/s41587-026-03158-5",
+          "source_locator": "Nature Biotechnology Fig. 1d: iLOV MFE about 30%; Methods kept sample at 15 °C.",
+          "readout_method": "room-temperature ODMR + radio-wave control",
+          "platform_id": "flavoprotein_cry_ilov"
+        },
+        {
+          "observable_class": "odmr_contrast",
+          "name": "ODMR_contrast_iLOV",
+          "value": 50,
+          "unit": "percent",
+          "temperature_K": 288,
+          "sample": "ambient",
+          "confidence": "high",
+          "notes": "Nearly 50% after optimization; not a long-T2 coherent-qubit metric.",
+          "source_doi": "10.1038/s41587-026-03158-5",
+          "source_locator": "Nature Biotechnology main text: iLOV ODMR contrast nearly 50% after optimization; Methods kept sample at 15 °C.",
+          "readout_method": "room-temperature ODMR + radio-wave control",
+          "platform_id": "flavoprotein_cry_ilov"
+        }
+      ],
+      "temperature_bottleneck": null,
+      "notes": "Best open-assets situation (Zenodo + QuPyt on GitHub). Demonstrates field-gradient spatial PL modulation = the near-term milestone anchor.",
+      "source_urls": {
+        "paper": "https://www.nature.com/articles/s41587-026-03158-5",
+        "data": "https://doi.org/10.5281/zenodo.19829558",
+        "qupyt": "https://github.com/KarDB/QuPyt",
+        "arxiv": "https://arxiv.org/abs/2504.16566"
+      }
+    }
+  ]
+}

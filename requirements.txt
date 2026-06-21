@@ -1,0 +1,20 @@
+# core analysis
+numpy
+scipy
+pandas
+matplotlib
+jsonschema
+pytest
+
+# network ingest, once running locally
+requests
+beautifulsoup4
+
+# notebooks
+jupyter
+ipykernel
+
+# optional structure / MD feature layer (90-day track)
+# biopython
+# mdanalysis
+# openmm
